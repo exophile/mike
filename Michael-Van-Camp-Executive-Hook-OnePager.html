@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Van Camp - Executive Brief</title>
+<meta name="author" content="Michael Van Camp">
+<style>
+@page { size: 8.5in 11in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: #0F172A; background: #E2E8F0; font-size: 8.75pt; line-height: 1.36; }
+.page { width: 8.5in; height: 11in; margin: 0 auto; background: #FFFFFF; display: flex; flex-direction: column; overflow: hidden; }
+header { background: #0F172A; color: #FFFFFF; padding: 0.36in 0.5in 0.3in; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 4px solid #38BDF8; }
+h1 { font-size: 25pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; }
+.role { margin-top: 6px; font-size: 9.6pt; color: #CBD5E1; max-width: 4.9in; }
+.contact { text-align: right; font-size: 9pt; line-height: 1.6; color: #CBD5E1; white-space: nowrap; }
+.contact a { color: #7DD3FC; text-decoration: none; font-weight: 600; }
+main { padding: 0.24in 0.5in 0.3in; flex: 1; display: flex; flex-direction: column; gap: 0.17in; }
+h2 { font-size: 7.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: #0369A1; margin-bottom: 5px; font-weight: 700; }
+.hook { font-size: 9.7pt; line-height: 1.43; border-left: 3px solid #0F172A; padding-left: 11px; }
+.hook strong { font-weight: 700; }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.stat { border: 1px solid #CBD5E1; border-top: 3px solid #0F172A; border-radius: 4px; padding: 8px 9px 9px; }
+.stat b { display: block; font-size: 19pt; line-height: 1.05; letter-spacing: -0.02em; }
+.stat span { display: block; margin-top: 4px; font-size: 7.3pt; line-height: 1.3; color: #334155; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pillar { background: #F1F5F9; border-radius: 4px; padding: 10px 11px; }
+h3 { font-size: 9.6pt; margin-bottom: 4px; line-height: 1.2; }
+ul { list-style: none; }
+li { padding-left: 10px; position: relative; margin-top: 3px; font-size: 8.1pt; line-height: 1.33; }
+li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 4px; height: 4px; background: #0369A1; border-radius: 50%; }
+.bottom { display: grid; grid-template-columns: 1fr 1.72in; gap: 16px; align-items: stretch; }
+.plan { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.phase { border: 1px solid #CBD5E1; border-radius: 4px; padding: 9px 10px; }
+.phase .days { font-size: 7.2pt; font-weight: 700; color: #FFFFFF; background: #0F172A; display: inline-block; padding: 1px 7px; border-radius: 9px; letter-spacing: 0.05em; }
+.phase h3 { margin-top: 5px; }
+.qr { border: 1px solid #CBD5E1; border-radius: 4px; padding: 9px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.qr svg { width: 1.3in; height: 1.3in; display: block; margin: 0 auto; }
+.qr p { font-size: 7.4pt; margin-top: 5px; line-height: 1.3; color: #334155; }
+.qr a { color: #0369A1; font-weight: 700; text-decoration: none; }
+footer { margin-top: auto; padding-top: 7px; border-top: 1px solid #CBD5E1; font-size: 7.2pt; color: #475569; display: flex; justify-content: space-between; }
+@media screen and (max-width: 8.6in) { .page { width: 100%; height: auto; } .stats, .pillars, .plan, .bottom { grid-template-columns: 1fr; } header { flex-direction: column; align-items: flex-start; gap: 8px; } .contact { text-align: left; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div>
+    <h1>Michael Van Camp</h1>
+    <p class="role">Senior Director, Operations &amp; AI-First Software Development at Proofpoint. Governed agentic coding systems, hybrid H200/Rust LLM inference, multi-agent control planes, global cloud SRE.</p>
+  </div>
+  <div class="contact">
+    Sunnyvale, CA<br>
+    <a href="https://www.linkedin.com/in/mikevc">linkedin.com/in/mikevc</a><br>
+    <a href="https://exophile.github.io/mike/">exophile.github.io/mike</a>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>The Hook</h2>
+    <p class="hook">Most engineering executives either run mission-critical global infrastructure at scale or build production AI platforms hands-on. <strong>At Proofpoint, I do both simultaneously:</strong> leading a 19-person North America Product Operations and SRE organization across over 10,000 email threat protection clusters (commercial and FedRAMP) while dedicating 50% capacity (without backfill) to AI-First Software Development (AIFSD), personally architecting 45+ internal AI repositories, a 4-harness governed agentic coding platform for 100+ engineers, a 27.8B+ token dual NVIDIA H200 and Rust local-inference stack, and 24 invention disclosures.</p>
+  </section>
+
+  <section>
+    <h2>Five Numbers</h2>
+    <div class="stats">
+      <div class="stat"><b>45+</b><span>Production AI repositories, plugins and services architected and shipped hands-on in 2026</span></div>
+      <div class="stat"><b>100+</b><span>Engineers on a 4-harness governed agentic coding kernel: 11 pre-execution gates, 122ms median overhead, 0 secret leaks</span></div>
+      <div class="stat"><b>27.8B+</b><span>Tokens served on a co-led dual NVIDIA H200 + Rust hybrid stack: 402K+ requests, 99.4% availability, $0 marginal token cost</span></div>
+      <div class="stat"><b>24</b><span>Invention disclosures filed: agentic runtime containment, streaming DLP, cryptographic AI governance</span></div>
+      <div class="stat"><b>10,000+</b><span>Email threat protection clusters operated by a 19-person NAM SRE org across commercial and FedRAMP cloud</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three Architecture &amp; Leadership Pillars</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>1. Governed Agentic SDLC</h3>
+        <ul>
+          <li>Spec-first framework across Claude Code, OpenAI Codex, OpenCode and Google Antigravity, adopted by 100+ engineers.</li>
+          <li>14 role and critic personas behind an 11-gate pre-execution safety kernel at 122ms overhead.</li>
+          <li>Prompt-injection taint airlocks, SHA-256 hash-chained audit logs, sandboxed plugin soak gates on macOS and Linux.</li>
+          <li>56-task polyglot benchmark: +8.4 pp zero-shot pass rate, 16.6x lower bounded-worker unit cost.</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>2. Sovereign / Hybrid H200 + Rust Inference</h3>
+        <ul>
+          <li>Co-led bring-up and active-active operation of a dual NVIDIA H200 vLLM pool: 96.8% pilot retention.</li>
+          <li>Rust local-inference daemon from Apple Silicon laptops (71 tok/s offline) to H200 GPUs.</li>
+          <li>Per-model tuning cartridges lifted open-weight coding pass rates from 77.8% to 86.1% with 20% lower latency.</li>
+          <li>Cloud thinking-token spend down 31.7%; cloud-outage failover in under 5 seconds.</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <h3>3. 30 Years of High-Trust Scale</h3>
+        <ul>
+          <li>Reliability for suites protecting nearly 50% of the Fortune 100 across 7 global regions.</li>
+          <li>3 ahead-of-schedule Fortune 50 / defense cloud builds, zero-downtime fleet migrations, ~$360K+ annual FinOps savings.</li>
+          <li>Yahoo! Entertainment: 100M unique users, 750M pageviews in 48 hours during Oscars 2011.</li>
+          <li>2007 Technical Emmy Award (NATAS). Executive roles at Hightail, Symantec, Apple.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>First 90 Days Executive Playbook</h2>
+    <div class="bottom">
+      <div class="plan">
+        <div class="phase">
+          <span class="days">DAYS 1-30</span>
+          <h3>Instrument &amp; Govern</h3>
+          <ul>
+            <li>Baseline cycle time, change failure rate and AI spend per team.</li>
+            <li>Inventory every coding agent, plugin and model endpoint in use.</li>
+            <li>Put pre-execution gates and hash-chained audit logs in front of agent tool calls.</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="days">DAYS 31-60</span>
+          <h3>Hybrid Inference &amp; Cost Floor</h3>
+          <ul>
+            <li>Stand up a local and on-premises inference tier for bounded work.</li>
+            <li>Route by task class: open-weight models first, frontier models where measured gains justify cost.</li>
+            <li>Publish unit cost per verified task with a benchmark the teams trust.</li>
+          </ul>
+        </div>
+        <div class="phase">
+          <span class="days">DAYS 61-90</span>
+          <h3>Compound Org Velocity</h3>
+          <ul>
+            <li>Scale the governed platform to every team with role-based enablement.</li>
+            <li>Package repeat wins as reviewed plugins; capture inventions as disclosures.</li>
+            <li>Report measured cycle-time, quality and cost deltas to the executive team.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qr">
+        <!--QR-START--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for https://exophile.github.io/mike/"><rect width="37" height="37" fill="#FFFFFF"/><path fill="#000000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM5 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM6 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM32 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM32 22h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg><!--QR-END-->
+        <p>Scan for the live brief, resume and contact card<br><a href="https://exophile.github.io/mike/">exophile.github.io/mike</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span style="white-space:nowrap;margin-right:14px">Michael Van Camp | linkedin.com/in/mikevc</span>
+    <span>The 45+ enterprise AI repositories are private. Public briefs and an MIT-licensed 3D token generator: github.com/exophile/mike</span>
+  </footer>
+</main>
+</div>
+</body>
+</html>

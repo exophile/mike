@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Van Camp | Operations &amp; AI-First Software Development</title>
+<meta name="description" content="Executive brief, resume and contact card for Michael Van Camp, plus the open-source parametric NFC + QR token that links here.">
+<meta name="author" content="Michael Van Camp">
+<meta property="og:title" content="Michael Van Camp | Operations &amp; AI-First Software Development">
+<meta property="og:description" content="Executive brief, resume, contact card and an open-source 3D-printable NFC + QR token.">
+<meta property="og:url" content="https://exophile.github.io/mike/">
+<link rel="canonical" href="https://exophile.github.io/mike/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230F172A' d='M4 0h17l11 11v17a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z'/%3E%3Cpath fill='%2338BDF8' d='M7 23V9h3l4 7 4-7h3v14h-3v-8l-4 7-4-7v8z'/%3E%3C/svg%3E">
+<style>
+:root { --ink: #0F172A; --ink2: #334155; --mute: #64748B; --line: #CBD5E1; --wash: #F1F5F9; --paper: #FFFFFF; --sky: #38BDF8; --deep: #0369A1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.55; font-size: 16px; -webkit-text-size-adjust: 100%; }
+a { color: var(--deep); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.hero { background: var(--ink); color: #FFFFFF; border-bottom: 4px solid var(--sky); padding: 44px 0 36px; }
+.hero .loc { color: #94A3B8; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { font-size: clamp(2.1rem, 6.4vw, 3.5rem); line-height: 1.04; letter-spacing: -0.02em; margin: 8px 0 12px; text-wrap: balance; }
+.hero .role { color: #CBD5E1; font-size: clamp(1rem, 2.4vw, 1.16rem); max-width: 46rem; }
+.actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 26px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 12px 16px; border-radius: 8px; border: 1px solid #475569; color: #FFFFFF; background: #1E293B; text-decoration: none; font-weight: 600; font-size: 0.98rem; text-align: center; transition: background 0.15s, transform 0.15s; }
+.btn:hover { background: #334155; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--sky); border-color: var(--sky); color: var(--ink); }
+.btn.primary:hover { background: #7DD3FC; }
+.btn:focus-visible, button:focus-visible, canvas:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+@media (min-width: 620px) { .actions { grid-template-columns: repeat(2, 1fr); } .actions .btn.primary { grid-column: span 2; } }
+@media (min-width: 940px) { .actions { grid-template-columns: repeat(5, 1fr); } .actions .btn.primary { grid-column: auto; } }
+section { padding: 44px 0 8px; }
+h2 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--deep); margin-bottom: 14px; }
+.hook { font-size: clamp(1.05rem, 2.5vw, 1.28rem); line-height: 1.55; border-left: 4px solid var(--ink); padding-left: 18px; max-width: 54rem; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stat { border: 1px solid var(--line); border-top: 4px solid var(--ink); border-radius: 8px; padding: 14px; }
+.stat b { display: block; font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 8px; font-size: 0.88rem; line-height: 1.4; color: var(--ink2); }
+.stats .stat:last-child { grid-column: span 2; }
+@media (min-width: 860px) { .stats { grid-template-columns: repeat(5, 1fr); } .stats .stat:last-child { grid-column: auto; } }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.tabs button { font: inherit; font-weight: 600; font-size: 0.92rem; min-height: 44px; padding: 8px 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+.panel { background: var(--wash); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+.js .panel[hidden] { display: none; }
+h3 { font-size: 1.14rem; line-height: 1.25; margin-bottom: 8px; }
+.panel .days { display: inline-block; background: var(--ink); color: #FFFFFF; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; border-radius: 12px; padding: 2px 10px; margin-bottom: 8px; }
+ul { list-style: none; }
+li { position: relative; padding-left: 16px; margin-top: 6px; color: var(--ink2); }
+li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--deep); }
+.token { background: var(--ink); color: #E2E8F0; border-radius: 12px; padding: 24px 20px; margin: 44px 0 0; }
+.token h2 { color: var(--sky); }
+.token h3 { color: #FFFFFF; font-size: clamp(1.3rem, 3.6vw, 1.7rem); margin-bottom: 10px; }
+.token p { color: #CBD5E1; max-width: 50rem; }
+.token a { color: #7DD3FC; }
+.stage { position: relative; margin-top: 18px; background: #020617; border: 1px solid #1E293B; border-radius: 10px; overflow: hidden; }
+canvas { display: block; width: 100%; height: clamp(260px, 52vw, 460px); touch-action: none; cursor: grab; }
+canvas.drag { cursor: grabbing; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-top: 1px solid #1E293B; }
+.controls button { font: inherit; font-size: 0.88rem; font-weight: 600; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid #475569; background: #1E293B; color: #FFFFFF; cursor: pointer; }
+.controls button[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: var(--ink); }
+.controls .hint { color: #94A3B8; font-size: 0.82rem; margin-left: auto; }
+.specs { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+@media (min-width: 760px) { .specs { grid-template-columns: repeat(3, 1fr); } }
+.spec { border: 1px solid #1E293B; border-radius: 8px; padding: 12px 14px; background: #0B1220; }
+.spec b { color: #FFFFFF; display: block; margin-bottom: 4px; }
+.spec span { font-size: 0.9rem; color: #CBD5E1; }
+.qrrow { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 18px; }
+.qrrow svg { width: 132px; height: 132px; border-radius: 6px; flex: none; }
+footer { padding: 32px 0 44px; color: var(--mute); font-size: 0.86rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="loc">Sunnyvale, CA</p>
+    <h1>Michael Van Camp</h1>
+    <p class="role">Senior Director, Operations &amp; AI-First Software Development at Proofpoint. Governed agentic coding systems, hybrid H200/Rust LLM inference, multi-agent control planes and global cloud SRE.</p>
+    <nav class="actions" aria-label="Quick links">
+      <a class="btn primary" href="Michael-Van-Camp-Executive-Hook-OnePager.pdf">1-Page Executive Brief PDF</a>
+      <a class="btn" href="Michael-Van-Camp-Resume-2026.pdf">Full Resume PDF</a>
+      <a class="btn" href="https://www.linkedin.com/in/mikevc" rel="me noopener">Connect on LinkedIn</a>
+      <a class="btn" href="Michael-Van-Camp.vcf" download>Save Contact .vcf</a>
+      <a class="btn" href="https://github.com/exophile/mike" rel="noopener">GitHub Repo &amp; 3D CAD</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="h-hook">
+    <h2 id="h-hook">The Hook</h2>
+    <p class="hook">Most engineering executives either run mission-critical global infrastructure at scale or build production AI platforms hands-on. <strong>At Proofpoint, I do both simultaneously:</strong> leading a 19-person North America Product Operations and SRE organization across over 10,000 email threat protection clusters (commercial and FedRAMP) while dedicating 50% capacity (without backfill) to AI-First Software Development (AIFSD), personally architecting 45+ internal AI repositories, a 4-harness governed agentic coding platform for 100+ engineers, a 27.8B+ token dual NVIDIA H200 and Rust local-inference stack, and 24 invention disclosures.</p>
+  </section>
+
+  <section aria-labelledby="h-stats">
+    <h2 id="h-stats">Five Numbers</h2>
+    <div class="stats">
+      <div class="stat"><b>45+</b><span>Production AI repositories, plugins and services architected and shipped hands-on in 2026</span></div>
+      <div class="stat"><b>100+</b><span>Engineers on a 4-harness governed agentic coding kernel: 11 pre-execution security gates, 122ms median overhead, 0 secret leaks</span></div>
+      <div class="stat"><b>27.8B+</b><span>Tokens served on a co-led dual NVIDIA H200 + Rust hybrid inference stack: 402K+ requests, 99.4% availability, 96.8% pilot retention, $0 marginal token cost</span></div>
+      <div class="stat"><b>24</b><span>Invention disclosures filed: agentic runtime containment, streaming DLP, cryptographic AI governance, enterprise workflows</span></div>
+      <div class="stat"><b>10,000+</b><span>Email threat protection clusters operated by a 19-person NAM SRE org across commercial and FedRAMP cloud</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-pillars">
+    <h2 id="h-pillars">Three Architecture &amp; Leadership Pillars</h2>
+    <div class="tabs" role="tablist" aria-label="Pillars" data-tabs="pillar">
+      <button role="tab" aria-selected="true" aria-controls="pillar-0" id="pt-0">Governed Agentic SDLC</button>
+      <button role="tab" aria-selected="false" aria-controls="pillar-1" id="pt-1">Hybrid H200 + Rust Inference</button>
+      <button role="tab" aria-selected="false" aria-controls="pillar-2" id="pt-2">30 Years of High-Trust Scale</button>
+    </div>
+    <div class="panel" id="pillar-0" role="tabpanel" aria-labelledby="pt-0">
+      <h3>1. Governed Agentic SDLC</h3>
+      <ul>
+        <li>Spec-first agentic engineering framework across 4 coding harnesses (Claude Code, OpenAI Codex, OpenCode, Google Antigravity), scaled to 100+ engineers.</li>
+        <li>14 role and critic personas combined with an 11-gate pre-execution safety kernel at 122ms overhead.</li>
+        <li>Prompt-injection taint airlocks, SHA-256 hash-chained audit logs, and macOS Seatbelt + Linux cleanroom plugin soak gates governing 7+ internal marketplace plugins.</li>
+        <li>56-task polyglot coding-agent benchmark (Python, TypeScript, JS, Go, Rust, Java): +8.4 pp zero-shot pass uplift and 16.6x lower bounded-worker unit cost.</li>
+        <li>Zero-dependency Swift 6 and TypeScript multi-agent studio supervising 18+ concurrent repositories with host-verified git/test trust zones and human approval warrants.</li>
+      </ul>
+    </div>
+    <div class="panel" id="pillar-1" role="tabpanel" aria-labelledby="pt-1">
+      <h3>2. Sovereign / Hybrid H200 + Rust Inference</h3>
+      <ul>
+        <li>Co-led bring-up and active-active operations for a dual NVIDIA H200 vLLM pool: 27.8B+ tokens, 402K+ requests, 99.4% availability, 96.8% pilot retention.</li>
+        <li>Rust local-inference daemon spanning Apple Silicon laptops (71 tok/s offline MLX) and H200 GPUs.</li>
+        <li>Per-model tuning cartridges lifted open-weight coding pass rates from 77.8% to 86.1% (+8.3 pp overall, +27.8 pp zero-shot, 20% lower latency) at $0 marginal cost.</li>
+        <li>Cloud thinking-token spend cut 31.7%; cloud-outage failover continuity in under 5 seconds.</li>
+      </ul>
+    </div>
+    <div class="panel" id="pillar-2" role="tabpanel" aria-labelledby="pt-2">
+      <h3>3. 30 Years of High-Trust Scale</h3>
+      <ul>
+        <li>Reliability across over 10,000 email threat protection clusters and 7 global regions, for suites protecting nearly 50% of the Fortune 100 and 30%+ of the Fortune 1000.</li>
+        <li>3 ahead-of-schedule Fortune 50 / defense cloud builds, zero-downtime fleet migrations, a 99% reduction in chronic proxy-block incidents, ~$360K+ annualized cloud FinOps savings.</li>
+        <li>Hightail: data-center-to-AWS migration saving millions in annual operating cost, with 100% staff retention.</li>
+        <li>Yahoo! Entertainment: 100M unique users, $140M annual revenue, 750M pageviews in 48 hours during Oscars 2011.</li>
+        <li>2007 Technical Emmy Award (NATAS) for the NPOWR Digital Media v1.0 launch.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-plan">
+    <h2 id="h-plan">First 90 Days Executive Playbook</h2>
+    <div class="tabs" role="tablist" aria-label="Playbook phases" data-tabs="phase">
+      <button role="tab" aria-selected="true" aria-controls="phase-0" id="ft-0">Days 1-30</button>
+      <button role="tab" aria-selected="false" aria-controls="phase-1" id="ft-1">Days 31-60</button>
+      <button role="tab" aria-selected="false" aria-controls="phase-2" id="ft-2">Days 61-90</button>
+    </div>
+    <div class="panel" id="phase-0" role="tabpanel" aria-labelledby="ft-0">
+      <span class="days">DAYS 1-30</span>
+      <h3>Instrument &amp; Govern</h3>
+      <ul>
+        <li>Baseline cycle time, change failure rate and AI spend per team.</li>
+        <li>Inventory every coding agent, plugin and model endpoint in use.</li>
+        <li>Put pre-execution gates and hash-chained audit logs in front of agent tool calls.</li>
+      </ul>
+    </div>
+    <div class="panel" id="phase-1" role="tabpanel" aria-labelledby="ft-1">
+      <span class="days">DAYS 31-60</span>
+      <h3>Hybrid Inference &amp; Cost Floor</h3>
+      <ul>
+        <li>Stand up a local and on-premises inference tier for bounded work.</li>
+        <li>Route by task class: open-weight models first, frontier models where measured gains justify cost.</li>
+        <li>Publish unit cost per verified task with a benchmark the teams trust.</li>
+      </ul>
+    </div>
+    <div class="panel" id="phase-2" role="tabpanel" aria-labelledby="ft-2">
+      <span class="days">DAYS 61-90</span>
+      <h3>Compound Org Velocity</h3>
+      <ul>
+        <li>Scale the governed platform to every team with role-based enablement.</li>
+        <li>Package repeat wins as reviewed plugins; capture inventions as disclosures.</li>
+        <li>Report measured cycle-time, quality and cost deltas to the executive team.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="token" id="token">
+    <h2>Open Source Hardware</h2>
+    <h3>How the Token in Your Hand Was Engineered</h3>
+    <p>The card that brought you here is a two-colour FDM print generated by one MIT-licensed Python script. A 25 mm NTAG215 sticker is sealed inside during a print pause, and the QR code is real geometry: white modules printed over a black floor. Both paths resolve to this page.</p>
+    <div class="stage">
+      <canvas id="view" tabindex="0" role="img" aria-label="Interactive 3D preview of the NFC and QR token. Drag to rotate, or use the arrow keys."></canvas>
+      <div class="controls">
+        <button id="xray" aria-pressed="false">X-ray: NFC cavity</button>
+        <button id="reset">Reset view</button>
+        <span class="hint">Drag to rotate</span>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>85.6 x 54.0 x 2.40 mm</b><span>ISO ID-1 wallet footprint, 12 layers at 0.20 mm, 0.4 mm nozzle, no supports. A 7.0 mm keyed chamfer marks the top-right corner.</span></div>
+      <div class="spec"><b>Sealed NTAG215 pocket</b><span>&Oslash;26.6 x 0.40 mm, Z = 0.80 to 1.20 mm. Pause at the start of layer 7, place the sticker, resume. Layer 7 bridges over it.</span></div>
+      <div class="spec"><b>One filament swap</b><span>Black to white at Z = 2.00 mm (layer 11). QR Version 2, ECC L, 25 x 25 modules at 1.40 mm pitch: 3.5 nozzle widths per module.</span></div>
+    </div>
+    <div class="qrrow">
+      <!--QR-START--><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code for https://exophile.github.io/mike/"><rect width="37" height="37" fill="#FFFFFF"/><path fill="#000000" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM16 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM5 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM4 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM6 15h1v1h-1zM15 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM32 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM32 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM31 19h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM31 20h1v1h-1zM32 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM12 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM29 22h1v1h-1zM32 22h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM21 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM32 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM31 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM31 32h1v1h-1z"/></svg><!--QR-END-->
+      <p>Generator, 3MF, STL files and the print and NFC write guide live in <a href="https://github.com/exophile/mike/tree/main/token">token/</a>. The generator checks both meshes for open and non-manifold edges and decodes its own render before it reports a pass.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>Michael Van Camp | Sunnyvale, CA | <a href="https://www.linkedin.com/in/mikevc" rel="me noopener">linkedin.com/in/mikevc</a>. The 45+ enterprise AI repositories from 2026 live in private enterprise GitHub. Site and token generator: MIT License.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  // ---- tabs ----
+  document.querySelectorAll("[data-tabs]").forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+    function select(i) {
+      tabs.forEach(function (t, j) {
+        t.setAttribute("aria-selected", j === i ? "true" : "false");
+        t.tabIndex = j === i ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = j !== i;
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i); });
+      t.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { var n = (i + d + tabs.length) % tabs.length; select(n); tabs[n].focus(); }
+      });
+    });
+    select(0);
+  });
+
+  // ---- 3D token preview (orthographic, painter ordered) ----
+  var D = /*TOKEN-START*/{"url":"https://exophile.github.io/mike/","card":[85.6,54.0],"z":[2.0,2.4],"outline":[[0.0,4.0],[0.019,3.608],[0.077,3.22],[0.172,2.839],[0.304,2.469],[0.472,2.114],[0.674,1.778],[0.908,1.462],[1.172,1.172],[1.462,0.908],[1.778,0.674],[2.114,0.472],[2.469,0.304],[2.839,0.172],[3.22,0.077],[3.608,0.019],[4.0,0.0],[81.6,0.0],[81.992,0.019],[82.38,0.077],[82.761,0.172],[83.131,0.304],[83.486,0.472],[83.822,0.674],[84.138,0.908],[84.428,1.172],[84.692,1.462],[84.926,1.778],[85.128,2.114],[85.296,2.469],[85.428,2.839],[85.523,3.22],[85.581,3.608],[85.6,4.0],[85.6,47.0],[78.6,54.0],[4.0,54.0],[3.608,53.981],[3.22,53.923],[2.839,53.828],[2.469,53.696],[2.114,53.528],[1.778,53.326],[1.462,53.092],[1.172,52.828],[0.908,52.538],[0.674,52.222],[0.472,51.886],[0.304,51.531],[0.172,51.161],[0.077,50.78],[0.019,50.392],[0.0,50.0]],"inner":[[1.8,49.956],[1.8,4.044],[1.813,3.785],[1.844,3.571],[1.897,3.362],[1.969,3.159],[2.062,2.964],[2.173,2.779],[2.301,2.606],[2.446,2.446],[2.606,2.301],[2.779,2.173],[2.964,2.062],[3.159,1.969],[3.362,1.897],[3.571,1.844],[3.785,1.813],[4.044,1.8],[81.556,1.8],[81.815,1.813],[82.029,1.844],[82.238,1.897],[82.441,1.969],[82.636,2.062],[82.821,2.173],[82.994,2.301],[83.154,2.446],[83.299,2.606],[83.427,2.779],[83.538,2.964],[83.631,3.159],[83.703,3.362],[83.756,3.571],[83.787,3.785],[83.8,4.044],[83.8,46.254],[77.854,52.2],[4.044,52.2],[3.785,52.187],[3.571,52.156],[3.362,52.103],[3.159,52.031],[2.964,51.938],[2.779,51.827],[2.606,51.699],[2.446,51.554],[2.301,51.394],[2.173,51.221],[2.062,51.036],[1.969,50.841],[1.897,50.638],[1.844,50.429],[1.813,50.215]],"pad":[39.39999999999999,6.0,42.0],"module":1.4,"qr":["1111111000100110001111111","1000001001000110001000001","1011101001101010101011101","1011101011011101101011101","1011101011010100001011101","1000001000100000101000001","1111111010101010101111111","0000000000100010100000000","1100011100011111000011000","0010010111110001010111110","1000111110100011000101011","1001010000110000101101001","0011111101101000101100001","1100100010011101100100010","1001011001000001110111011","1010100010110010110101101","1010011001011110111110100","0000000010010010100010000","1111111011010100101010001","1000001011001011100010001","1011101000111111111110101","1011101000010010111000000","1011101001101101110001101","1000001010110000101110001","1111111011001010111001001"],"strokes":[[[14.35,40.0],[14.35,43.2],[15.35,41.6],[16.35,43.2],[16.35,40.0]],[[18.85,40.0],[18.85,43.2]],[[18.15,43.2],[19.55,43.2]],[[18.15,40.0],[19.55,40.0]],[[21.35,40.0],[21.35,43.2]],[[23.35,43.2],[21.35,41.6],[23.35,40.0]],[[26.85,43.2],[24.85,43.2],[24.85,40.0],[26.85,40.0]],[[24.85,41.6],[26.35,41.6]],[[7.35,37.8],[8.35,34.6],[9.35,37.8]],[[10.85,34.6],[10.85,37.0],[11.85,37.8],[12.85,37.0],[12.85,34.6]],[[10.85,35.8],[12.85,35.8]],[[14.35,34.6],[14.35,37.8],[16.35,34.6],[16.35,37.8]],[[23.35,37.4],[22.85,37.8],[21.85,37.8],[21.35,37.4],[21.35,35.0],[21.85,34.6],[22.85,34.6],[23.35,35.0]],[[24.85,34.6],[24.85,37.0],[25.85,37.8],[26.85,37.0],[26.85,34.6]],[[24.85,35.8],[26.85,35.8]],[[28.35,34.6],[28.35,37.8],[29.35,36.2],[30.35,37.8],[30.35,34.6]],[[31.85,34.6],[31.85,37.8],[33.35,37.8],[33.85,37.4],[33.85,36.6],[33.35,36.2],[31.85,36.2]],[[5.6,29.2],[5.6,31.6],[6.6,32.4],[7.6,31.6],[7.6,29.2]],[[5.6,30.4],[7.6,30.4]],[[10.1,29.2],[10.1,32.4]],[[9.4,32.4],[10.8,32.4]],[[9.4,29.2],[10.8,29.2]],[[16.1,29.2],[18.1,32.4]],[[19.6,29.2],[21.6,32.4]],[[28.6,32.0],[28.1,32.4],[27.1,32.4],[26.6,32.0],[26.6,31.2],[27.1,30.8],[28.1,30.8],[28.6,30.4],[28.6,29.6],[28.1,29.2],[27.1,29.2],[26.6,29.6]],[[30.1,29.2],[30.1,32.4],[31.6,32.4],[32.1,32.0],[32.1,31.2],[31.6,30.8],[30.1,30.8]],[[31.1,30.8],[32.1,29.2]],[[35.6,32.4],[33.6,32.4],[33.6,29.2],[35.6,29.2]],[[33.6,30.8],[35.1,30.8]],[[7.1,23.8],[7.1,27.0],[5.6,24.76],[7.6,24.76]],[[11.1,27.0],[9.1,27.0],[9.1,25.56],[10.6,25.56],[11.1,25.16],[11.1,24.2],[10.6,23.8],[9.6,23.8],[9.1,24.2]],[[12.8,25.4],[14.4,25.4]],[[13.6,24.6],[13.6,26.2]],[[19.6,23.8],[19.6,27.0],[21.1,27.0],[21.6,26.6],[21.6,25.8],[21.1,25.4],[19.6,25.4]],[[20.6,25.4],[21.6,23.8]],[[25.1,27.0],[23.1,27.0],[23.1,23.8],[25.1,23.8]],[[23.1,25.4],[24.6,25.4]],[[26.6,23.8],[26.6,27.0],[28.1,27.0],[28.6,26.6],[28.6,25.8],[28.1,25.4],[26.6,25.4]],[[32.1,26.6],[31.6,27.0],[30.6,27.0],[30.1,26.6],[30.1,24.2],[30.6,23.8],[31.6,23.8],[32.1,24.2],[32.1,26.6]],[[35.6,26.6],[35.1,27.0],[34.1,27.0],[33.6,26.6],[33.6,25.8],[34.1,25.4],[35.1,25.4],[35.6,25.0],[35.6,24.2],[35.1,23.8],[34.1,23.8],[33.6,24.2]],[[5.6,21.2],[6.1,21.6],[7.1,21.6],[7.6,21.2],[7.6,20.4],[5.6,18.4],[7.6,18.4]],[[9.1,21.6],[11.1,21.6],[9.8,18.4]],[[13.6,18.4],[13.6,18.42]],[[16.6,20.0],[16.1,20.4],[16.1,21.2],[16.6,21.6],[17.6,21.6],[18.1,21.2],[18.1,20.4],[17.6,20.0],[16.6,20.0],[16.1,19.6],[16.1,18.8],[16.6,18.4],[17.6,18.4],[18.1,18.8],[18.1,19.6],[17.6,20.0]],[[19.6,18.4],[19.6,21.6],[21.1,21.6],[21.6,21.2],[21.6,20.4],[21.1,20.0],[19.6,20.0]],[[21.1,20.0],[21.6,19.6],[21.6,18.8],[21.1,18.4],[19.6,18.4]],[[26.6,21.6],[28.6,21.6]],[[27.6,21.6],[27.6,18.4]],[[32.1,21.2],[31.6,21.6],[30.6,21.6],[30.1,21.2],[30.1,18.8],[30.6,18.4],[31.6,18.4],[32.1,18.8],[32.1,21.2]],[[33.6,18.4],[33.6,21.6]],[[35.6,21.6],[33.6,20.0],[35.6,18.4]],[[3.85,15.8],[4.35,16.2],[5.35,16.2],[5.85,15.8],[5.85,15.0],[3.85,13.0],[5.85,13.0]],[[8.85,13.0],[8.85,16.2],[7.35,13.96],[9.35,13.96]],[[16.35,16.2],[14.35,16.2],[14.35,13.0]],[[14.35,14.6],[15.85,14.6]],[[18.85,13.0],[18.85,16.2]],[[18.15,16.2],[19.55,16.2]],[[18.15,13.0],[19.55,13.0]],[[21.35,16.2],[21.35,13.0],[23.35,13.0]],[[25.85,13.0],[25.85,16.2]],[[25.15,16.2],[26.55,16.2]],[[25.15,13.0],[26.55,13.0]],[[28.35,13.0],[28.35,16.2],[30.35,13.0],[30.35,16.2]],[[33.85,15.8],[33.35,16.2],[32.35,16.2],[31.85,15.8],[31.85,13.4],[32.35,13.0],[33.35,13.0],[33.85,13.4],[33.85,14.6],[32.85,14.6]],[[37.35,15.8],[36.85,16.2],[35.85,16.2],[35.35,15.8],[35.35,15.0],[35.85,14.6],[36.85,14.6],[37.35,14.2],[37.35,13.4],[36.85,13.0],[35.85,13.0],[35.35,13.4]],[[3.85,10.8],[5.85,10.8]],[[4.85,10.8],[4.85,7.6]],[[7.35,7.6],[7.35,10.0],[8.35,10.8],[9.35,10.0],[9.35,7.6]],[[7.35,8.8],[9.35,8.8]],[[10.85,7.6],[10.85,10.8],[12.35,10.8],[12.85,10.4],[12.85,9.6],[12.35,9.2],[10.85,9.2]],[[14.35,7.6],[16.35,10.8]],[[19.85,10.4],[19.35,10.8],[18.35,10.8],[17.85,10.4],[17.85,9.6],[18.35,9.2],[19.35,9.2],[19.85,8.8],[19.85,8.0],[19.35,7.6],[18.35,7.6],[17.85,8.0]],[[23.35,10.4],[22.85,10.8],[21.85,10.8],[21.35,10.4],[21.35,8.0],[21.85,7.6],[22.85,7.6],[23.35,8.0]],[[24.85,7.6],[24.85,10.0],[25.85,10.8],[26.85,10.0],[26.85,7.6]],[[24.85,8.8],[26.85,8.8]],[[28.35,7.6],[28.35,10.8],[30.35,7.6],[30.35,10.8]],[[35.55,10.4],[37.15,9.2],[35.55,8.0]],[[20.6,47.9],[20.6,47.92]],[[21.89,46.37],[22.13,46.61],[22.33,46.9],[22.48,47.22],[22.57,47.55],[22.6,47.9],[22.57,48.25],[22.48,48.58],[22.33,48.9],[22.13,49.19],[21.89,49.43]],[[19.31,49.43],[19.07,49.19],[18.87,48.9],[18.72,48.58],[18.63,48.25],[18.6,47.9],[18.63,47.55],[18.72,47.22],[18.87,46.9],[19.07,46.61],[19.31,46.37]],[[22.91,45.14],[23.36,45.59],[23.72,46.1],[23.98,46.67],[24.15,47.27],[24.2,47.9],[24.15,48.53],[23.98,49.13],[23.72,49.7],[23.36,50.21],[22.91,50.66]],[[18.29,50.66],[17.84,50.21],[17.48,49.7],[17.22,49.13],[17.05,48.53],[17.0,47.9],[17.05,47.27],[17.22,46.67],[17.48,46.1],[17.84,45.59],[18.29,45.14]]],"stroke":0.9,"nfc":[20.6,27.0,13.3,0.8,1.2],"grooves":[8.0,11.0,14.0],"grooveWidth":1.2,"rim":1.8}/*TOKEN-END*/;
+  var cv = document.getElementById("view");
+  if (!D || !cv.getContext) { return; }
+  var ctx = cv.getContext("2d");
+  var HOME = { spin: -0.42, tilt: -0.82 };
+  var spin = HOME.spin, tilt = HOME.tilt, xray = false, auto = true, dragging = false, last = null;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = D.card[0], H = D.card[1], ZF = D.z[0], ZT = D.z[1];
+  var cx = W / 2, cy = H / 2, cz = ZT / 2, scale = 1, vw = 0, vh = 0;
+  var cs, sn, ct, st;
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    vw = cv.clientWidth; vh = cv.clientHeight;
+    cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    scale = Math.min(vw / (W * 1.16), vh / (H * 1.3));
+    draw();
+  }
+  function P(x, y, z) {
+    var a = x - cx, b = y - cy, c = z - cz;
+    var x1 = a * cs - b * sn, y1 = a * sn + b * cs;
+    return [vw / 2 + x1 * scale, vh / 2 - (y1 * ct - c * st) * scale];
+  }
+  function poly(pts, z, fill, stroke) {
+    ctx.beginPath();
+    for (var i = 0; i < pts.length; i++) {
+      var p = P(pts[i][0], pts[i][1], z);
+      if (i) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); }
+    }
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+  function walls(pts, z0, z1, outward, fill) {
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i], b = pts[(i + 1) % pts.length];
+      var nx = (b[1] - a[1]) * outward, ny = -(b[0] - a[0]) * outward;
+      if ((nx * sn + ny * cs) * st <= 0) { continue; }
+      var q = [P(a[0], a[1], z0), P(b[0], b[1], z0), P(b[0], b[1], z1), P(a[0], a[1], z1)];
+      ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]);
+      for (var k = 1; k < 4; k++) { ctx.lineTo(q[k][0], q[k][1]); }
+      ctx.closePath(); ctx.fillStyle = fill; ctx.strokeStyle = fill; ctx.lineWidth = 0.6; ctx.fill(); ctx.stroke();
+    }
+  }
+  function ring(x, y, r, z) {
+    var pts = [];
+    for (var i = 0; i < 48; i++) { var t = i / 48 * 6.283185; pts.push([x + r * Math.cos(t), y + r * Math.sin(t)]); }
+    return pts;
+  }
+  function cavity() {
+    var n = D.nfc, top = ct > 0;
+    ctx.globalAlpha = 1;
+    poly(ring(n[0], n[1], n[2]), top ? n[3] : n[4], "rgba(56,189,248,0.16)", "#38BDF8");
+    poly(ring(n[0], n[1], n[2]), top ? n[4] : n[3], "rgba(56,189,248,0.22)", "#7DD3FC");
+    for (var r = 12.5; r > 8.4; r -= 1) { poly(ring(n[0], n[1], r), (n[3] + n[4]) / 2, null, "#FACC15"); }
+    poly([[n[0] - 2, n[1] - 1.5], [n[0] + 2, n[1] - 1.5], [n[0] + 2, n[1] + 1.5], [n[0] - 2, n[1] + 1.5]], (n[3] + n[4]) / 2, "#FACC15");
+    ctx.fillStyle = "#7DD3FC"; ctx.font = "600 12px Segoe UI, system-ui, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText(vw < 520 ? "NTAG215 pocket \u00D826.6 x 0.40 mm" : "X-ray: sealed NTAG215 pocket, \u00D826.6 x 0.40 mm, Z 0.80 to 1.20", 14, 24);
+  }
+  function draw() {
+    cs = Math.cos(spin); sn = Math.sin(spin); ct = Math.cos(tilt); st = Math.sin(tilt);
+    ctx.clearRect(0, 0, vw, vh);
+    var body = xray ? 0.3 : 1;
+    ctx.globalAlpha = body;
+    walls(D.outline, 0, ZT, 1, "#0B0D10");
+    if (ct <= 0) {
+      poly(D.outline, 0, "#1B1E24", "#3B414C");
+      if (xray) { cavity(); }
+      ctx.globalAlpha = 1;
+      return;
+    }
+    poly(D.outline, ZT, "#3A404B");
+    ctx.lineCap = "butt"; ctx.strokeStyle = "#16181C"; ctx.lineWidth = Math.max(1, D.grooveWidth * scale * 0.9);
+    D.grooves.forEach(function (c) {
+      var a = P(c + 0.6, -0.6, ZT), b = P(-0.6, c + 0.6, ZT);
+      ctx.save(); ctx.beginPath();
+      for (var i = 0; i < D.outline.length; i++) { var p = P(D.outline[i][0], D.outline[i][1], ZT); if (i) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); } }
+      ctx.closePath(); ctx.clip();
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.restore();
+    });
+    poly(D.inner, ZT, "#0B0D10");
+    poly(D.inner, ZF, "#16181C");
+    walls(D.inner, ZF, ZT, -1, "#23272E");
+    if (xray) { cavity(); }
+    ctx.globalAlpha = xray ? 0.55 : 1;
+    var x0 = D.pad[0], y0 = D.pad[1], s = D.pad[2], m = D.module, n = D.qr.length;
+    var pad = [[x0, y0], [x0 + s, y0], [x0 + s, y0 + s], [x0, y0 + s]];
+    walls(pad, ZF, ZT, 1, "#B9BCB6");
+    poly(pad, ZT, "#F5F5F2");
+    var qx = x0 + (s - n * m) / 2, qy = y0 + (s - n * m) / 2;
+    ctx.fillStyle = "#16181C"; ctx.beginPath();
+    for (var r = 0; r < n; r++) {
+      var row = D.qr[r], c = 0;
+      while (c < n) {
+        if (row.charAt(c) !== "1") { c++; continue; }
+        var e = c; while (e < n && row.charAt(e) === "1") { e++; }
+        var ya = qy + (n - 1 - r) * m, q = [P(qx + c * m, ya, ZT), P(qx + e * m, ya, ZT), P(qx + e * m, ya + m, ZT), P(qx + c * m, ya + m, ZT)];
+        ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.lineTo(q[2][0], q[2][1]); ctx.lineTo(q[3][0], q[3][1]); ctx.closePath();
+        c = e;
+      }
+    }
+    ctx.fill();
+    ctx.strokeStyle = "#F5F5F2"; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(1, D.stroke * scale * (0.55 + 0.45 * ct));
+    ctx.beginPath();
+    D.strokes.forEach(function (path) {
+      for (var i = 0; i < path.length; i++) {
+        var p = P(path[i][0], path[i][1], ZT);
+        if (i) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); }
+      }
+    });
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  function tick() {
+    if (auto && !dragging && !still) { spin += 0.0035; draw(); }
+    window.requestAnimationFrame(tick);
+  }
+  cv.addEventListener("pointerdown", function (e) {
+    dragging = true; auto = false; last = [e.clientX, e.clientY];
+    cv.setPointerCapture(e.pointerId); cv.classList.add("drag");
+  });
+  cv.addEventListener("pointermove", function (e) {
+    if (!dragging) { return; }
+    spin += (e.clientX - last[0]) * 0.009; tilt += (e.clientY - last[1]) * 0.009;
+    last = [e.clientX, e.clientY]; draw();
+  });
+  function end() { dragging = false; cv.classList.remove("drag"); }
+  cv.addEventListener("pointerup", end);
+  cv.addEventListener("pointercancel", end);
+  cv.addEventListener("keydown", function (e) {
+    var k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.12], ArrowDown: [0, 0.12] }[e.key];
+    if (!k) { return; }
+    e.preventDefault(); auto = false; spin += k[0]; tilt += k[1]; draw();
+  });
+  var xb = document.getElementById("xray");
+  xb.addEventListener("click", function () { xray = !xray; xb.setAttribute("aria-pressed", xray ? "true" : "false"); draw(); });
+  document.getElementById("reset").addEventListener("click", function () { spin = HOME.spin; tilt = HOME.tilt; auto = false; draw(); });
+  window.addEventListener("resize", resize);
+  resize();
+  window.requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

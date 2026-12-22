@@ -1,0 +1,7 @@
+numpy
+manifold3d
+segno
+pillow
+opencv-python
+pypdf
+pymupdf

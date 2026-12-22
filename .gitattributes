@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+*.stl binary
+*.3mf binary
+*.png binary
+*.vcf text eol=crlf
