@@ -11,17 +11,25 @@ if ($LASTEXITCODE -ne 0) { throw 'verify.py failed; nothing was pushed' }
 git push -u origin main
 if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
 
-$slug = (gh repo view --json nameWithOwner --jq .nameWithOwner)
-gh api "repos/$slug/pages" 2>$null | Out-Null
+$gh = (Get-Command gh -ErrorAction SilentlyContinue).Source
+if (-not $gh) { $gh = Join-Path $env:ProgramFiles 'GitHub CLI\gh.exe' }
+if (-not (Test-Path $gh)) { throw 'GitHub CLI (gh) not found; install it or open a new terminal' }
+
+$remote = (git remote get-url origin)
+if ($remote -notmatch 'github\.com[:/](.+?)(\.git)?$') { throw "origin is not a GitHub remote: $remote" }
+$slug = $Matches[1]
+
+$ErrorActionPreference = 'Continue'
+& $gh api "repos/$slug/pages" *> $null
 if ($LASTEXITCODE -ne 0) {
-    gh api -X POST "repos/$slug/pages" -f 'source[branch]=main' -f 'source[path]=/' | Out-Null
+    & $gh api -X POST "repos/$slug/pages" -f 'source[branch]=main' -f 'source[path]=/' | Out-Null
     if ($LASTEXITCODE -ne 0) { throw 'could not enable GitHub Pages' }
     Write-Host 'GitHub Pages enabled: main / (root)'
 } else {
     Write-Host 'GitHub Pages was already enabled'
 }
 
-$url = (gh api "repos/$slug/pages" --jq .html_url)
+$url = (& $gh api "repos/$slug/pages" --jq .html_url)
 Write-Host "Waiting for $url"
 foreach ($i in 1..30) {
     try {
